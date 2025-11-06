@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Uso - {{ maquina.descricao }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #2a6496; }
+        form { background: #f4f4f4; padding: 20px; border-radius: 5px; width: 400px; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input[type="text"], input[type="date"], input[type="number"], select { 
+            width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; 
+        }
+        button { 
+            background-color: #5cb85c; color: white; padding: 10px 15px; border: none; 
+            border-radius: 4px; cursor: pointer; margin-top: 20px; 
+        }
+    </style>
+</head>
+<body>
+    <h1>🚜 Registrar Uso: {{ maquina.descricao }}</h1>
+    <p>Tipo: {{ maquina.tipo }} | Horas Atuais: {{ "%.2f"|format(maquina.horas_trabalhadas_total) }} h</p>
+
+    <form method="POST">
+        <label for="data_uso">Data de Uso:</label>
+        <input type="date" id="data_uso" name="data_uso" required>
+        
+        <label for="motorista_id">Motorista (Funcionário):</label>
+        <select id="motorista_id" name="motorista_id" required>
+            {% for f in funcionarios %}
+                <option value="{{ f.id }}">{{ f.nome }} ({{ f.cargo }})</option>
+            {% endfor %}
+        </select>
+        
+        <label for="cultura_id">Cultura Utilizada:</label>
+        <select id="cultura_id" name="cultura_id" required>
+            {% for c in culturas %}
+                <option value="{{ c.id }}">{{ c.nome_cultura }}</option>
+            {% endfor %}
+        </select>
+        
+        <label for="tempo_horas">Tempo de Utilização (Horas):</label>
+        <input type="number" id="tempo_horas" name="tempo_horas" step="0.1" min="0.1" required>
+        
+        <label for="consumo">Consumo de Combustível (Litros/Unid.):</label>
+        <input type="number" id="consumo" name="consumo" step="0.01" min="0" required>
+        
+        <button type="submit">Registrar Uso e Atualizar Horas</button>
+        <a href="{{ url_for('listar_maquinario_route') }}">Voltar</a>
+    </form>
+</body>
+</html>
